@@ -21,11 +21,10 @@ class DatabaseSeeder extends Seeder
             \Database\Seeders\ProjectSeeder::class,
         ]);
 
-        /*
-        User::factory()->create([
+
+        User::firstOrCreate([
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
-        */
     }
 }
