@@ -33,7 +33,26 @@
                 value="{{ $project->image }}">
         </div>
 
-        <button class="btn btn-primary">
+        <div>
+            <select name="type_id" class="form-control">
+                @foreach ($types as $type)
+                <option value="{{ $type->id }}" @selected($project->type_id == $type->id)>
+                    {{ $type->name }}
+                </option>
+                @endforeach
+            </select>
+        </div>
+
+        <div class="form-control mb-3 d-flex flex-wrap">
+            @foreach ($technologies as $technology)
+            <div class="technology me-2">
+                <input type="checkbox" name="technologies[]" value="{{ $technology->id }}" id="technology-{{ $technology->id }}" {{ $project->technologies->contains($technology->id) ? 'checked' : "" }}>
+                <label for="technology-{{ $technology->id }}">{{ $technology->name }}</label>
+            </div>
+            @endforeach
+        </div>
+
+        <button class="btn btn-primary mt-4">
             Aggiorna
         </button>
 

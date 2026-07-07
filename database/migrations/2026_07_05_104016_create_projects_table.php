@@ -17,6 +17,10 @@ return new class extends Migration
             $table->text('description');
             $table->string('github_link')->nullable();
             $table->string('image')->nullable();
+            $table->foreignId('type_id')
+                ->nullable()
+                ->constrained()
+                ->nullOnDelete();
             $table->timestamps();
         });
     }

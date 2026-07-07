@@ -18,6 +18,9 @@
 			<div class="card-body">
 				<h5 class="card-title">titol:{{ $project->title }}</h5>
 				<p class="card-text">description:{{ $project->description, 50 }}</p>
+				<p class="text-muted">
+					{{ $project->type->name ?? 'nessun tipo' }}
+				</p>
 				<a href="{{ $project->github_link }}" name="vedi progetto" class="btn btn-dark">link</a>
 				<a href="{{ route('admin.projects.show', $project) }}" name="vedi progetto" class="btn btn-dark">visualizza</a>
 			</div>

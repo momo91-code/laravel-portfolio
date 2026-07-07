@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Project;
+use App\Models\type;
+use App\Models\Technology;
 
 class ProjectController extends Controller
 {
@@ -23,22 +25,33 @@ class ProjectController extends Controller
      */
     public function create()
     {
-        return view('admin.projects.create');
+        $types = Type::all();
+        $technologies = Technology::all();
+        return view('admin.projects.create', compact('types', 'technologies'));
     }
+
+
+
+
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'required',
-            'github_link' => 'nullable|string',
-            'image' => 'nullable|string',
-        ]);
 
-        Project::create($data);
+        $data = $request->all();
+
+        $newProject = new Project;
+        $newProject->title = $data['title'];
+        $newProject->description = $data['description'];
+        $newProject->github_link = $data['github_link'];
+        $newProject->image = $data['image'];
+        $newProject->type_id = $data['type_id'];
+
+        $newProject->save();
+
+        $newProject->technologies()->attach($data['technologies']);
 
         return redirect()->route('admin.projects.index');
     }
@@ -58,7 +71,10 @@ class ProjectController extends Controller
      */
     public function edit(Project $project)
     {
-        return view('admin.projects.edit', compact('project'));
+        $types = Type::all();
+        $technologies = Technology::all();
+
+        return view('admin.projects.edit', compact('project', 'types', 'technologies'));
     }
 
     /**
@@ -66,14 +82,21 @@ class ProjectController extends Controller
      */
     public function update(Request $request, Project $project)
     {
-        $data = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'required',
-            'github_link' => 'nullable|string',
-            'image' => 'nullable|string',
-        ]);
+        $data = $request->all();
 
-        $project->update($data);
+        $project->title = $data['title'];
+        $project->description = $data['description'];
+        $project->github_link = $data['github_link'];
+        $project->image = $data['image'];
+        $project->type_id = $data['type_id'];
+
+        $project->update();
+
+        if ($request->has('technologies')) {
+            $project->technologies()->sync($data['technologies']);
+        } else {
+            $project->technologies()->detach();
+        }
 
         return redirect()->route('admin.projects.index');
     }

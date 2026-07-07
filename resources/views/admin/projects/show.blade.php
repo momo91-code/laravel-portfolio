@@ -8,6 +8,17 @@
 
     <p>{{ $project->description }}</p>
 
+    @isset(($project->type->id))
+    <p><strong>Tipo:</strong> {{ $project->type->name }}</p>
+    @else
+    <p><strong>Tipo:</strong> not defined </p>
+    @endisset
+    @if(count($project->technologies)>0)
+    @foreach($project->technologies as $tech)
+    <span class="badge" style="background-color: {{$tech->color}}"> {{ $tech->name }} </span>
+
+    @endforeach
+    @endif
 
     <p>
         <strong>GitHub:</strong>
